@@ -645,6 +645,95 @@ section + section { margin-top: 52px; }
   gap: 34px;
 }
 
+/* ---------- Research highlights (videos) ---------- */
+
+.hl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 22px 20px;
+}
+
+.hl { min-width: 0; }
+
+.hl-video {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--ink);
+  line-height: 0;
+  transition: border-color .18s ease;
+}
+.hl-video:hover { border-color: var(--tungsten); }
+
+.hl-video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* crops YouTube's letterbox bars */
+  transition: transform .35s ease, opacity .2s ease;
+}
+.hl-video:hover img { transform: scale(1.025); opacity: .92; }
+
+.hl-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Play button: dark disc, turns tungsten on hover. */
+.hl-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  border-radius: 50%;
+  background: rgba(20, 22, 26, 0.72);
+  transition: background .18s ease, transform .18s ease;
+}
+.hl-play::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 13px;
+  border-style: solid;
+  border-width: 8px 0 8px 13px;
+  border-color: transparent transparent transparent #fff;
+}
+.hl-video:hover .hl-play { background: var(--tungsten); transform: scale(1.06); }
+
+.hl-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+  margin: 10px 0 2px;
+}
+.hl-title a { color: var(--ink); }
+.hl-title a:hover { color: var(--tungsten); }
+
+.hl-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hl-venue {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--tungsten);
+  font-weight: 500;
+  margin: 0;
+}
+
 /* ---------- Footer ---------- */
 
 footer {
