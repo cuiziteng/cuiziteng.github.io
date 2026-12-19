@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ziteng Cui</title>
-<meta name="description" content="Ziteng Cui — Computational Photography, Physical AI, and 3D Computer Vision. Incoming Assistant Professor at HKUST(GZ).">
+<meta name="description" content="Ziteng Cui — Computational Photography, Physical AI, and 3D Computer Vision. Assistant Professor at HKUST(GZ).">
 <meta name="author" content="Ziteng Cui">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📷</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,7 +75,9 @@
   <!-- ============ Bio ============ -->
   <section class="bio prose">
     <p>
-      I am a specially appointed assistant professor at the University of Tokyo, affiliated with the
+      I am an Assistant Professor at the <a href="https://www.hkust-gz.edu.cn/academics/hubs-and-thrust-areas/information-hub/artificial-intelligence/">AI Thrust</a>,
+      HKUST (Guangzhou), and an Affiliate Assistant Professor at <a href="https://hkust.edu.hk/">HKUST</a>.
+      Previously, I was a specially appointed assistant professor at the University of Tokyo, affiliated with
       <a href="https://www.rcast.u-tokyo.ac.jp/en/">RCAST</a>. I received my Ph.D. from the University of Tokyo,
       my M.S. from Shanghai Jiao Tong University, and my B.S. from Harbin Institute of Technology. During my Ph.D., I also worked on camera ISP research at Sony AI & Sony.
     </p>
@@ -137,6 +139,47 @@
     <button class="more-btn" id="newsToggle" aria-expanded="false" aria-controls="newsList">Show earlier news</button>
   </section>
 
+  <!-- ============ Research Highlights ============ -->
+  <!-- To add a video: copy one <article class="hl">, change the YouTube ID in
+       both data-yt and href, and update the title, subtitle and venue. -->
+  <section>
+    <h2 class="sec-head">Research Highlights</h2>
+
+    <div class="hl-grid">
+
+      <article class="hl">
+        <a class="hl-video" data-yt="ccwYdrZy7Rg" href="https://www.youtube.com/watch?v=ccwYdrZy7Rg" aria-label="Play RawVLA video">
+          <img src="https://i.ytimg.com/vi/ccwYdrZy7Rg/hqdefault.jpg" alt="" loading="lazy">
+          <span class="hl-play" aria-hidden="true"></span>
+        </a>
+        <h3 class="hl-title"><a href="https://shuhongll.github.io/rawvla/">RawVLA</a></h3>
+        <p class="hl-desc">Embodied Neural Image Signal Processor for Robotic Manipulation</p>
+        <p class="hl-venue">arXiv 2026</p>
+      </article>
+
+      <article class="hl">
+        <a class="hl-video" data-yt="nTflwxNhivg" href="https://www.youtube.com/watch?v=nTflwxNhivg" aria-label="Play FujinSplat video">
+          <img src="https://i.ytimg.com/vi/nTflwxNhivg/hqdefault.jpg" alt="" loading="lazy">
+          <span class="hl-play" aria-hidden="true"></span>
+        </a>
+        <h3 class="hl-title"><a href="https://www.youtube.com/watch?v=nTflwxNhivg">FujinSplat</a></h3>
+        <!-- <p class="hl-desc">One-line description</p> -->
+        <!-- <p class="hl-venue">Venue 2026</p> -->
+      </article>
+
+      <article class="hl">
+        <a class="hl-video" data-yt="EhTGU9FYA2E" href="https://www.youtube.com/watch?v=EhTGU9FYA2E" aria-label="Play RAWild video">
+          <img src="https://i.ytimg.com/vi/EhTGU9FYA2E/hqdefault.jpg" alt="" loading="lazy">
+          <span class="hl-play" aria-hidden="true"></span>
+        </a>
+        <h3 class="hl-title"><a href="https://i2wm.github.io/RAWild/">RAWild</a></h3>
+        <p class="hl-desc">Sensor-Agnostic RAW Object Detection via Physics-Guided Curve and Grid Modeling</p>
+        <p class="hl-venue">NeurIPS 2026</p>
+      </article>
+
+    </div>
+  </section>
+
 </div>
 </main>
 
@@ -156,6 +199,26 @@
     var open = list.classList.toggle('expanded');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.textContent = open ? 'Show less' : 'Show earlier news';
+  });
+})();
+
+/* Research highlights: show a thumbnail first and load the YouTube player
+   only when clicked, so the page stays fast. Without JS the link opens YouTube. */
+(function () {
+  document.querySelectorAll('.hl-video[data-yt]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var id = el.getAttribute('data-yt');
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      frame.title = el.getAttribute('aria-label') || 'YouTube video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      frame.allowFullscreen = true;
+      var box = document.createElement('div');
+      box.className = 'hl-video is-playing';
+      box.appendChild(frame);
+      el.replaceWith(box);
+    });
   });
 })();
 </script>
