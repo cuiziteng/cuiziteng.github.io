@@ -557,7 +557,7 @@ section + section { margin-top: 52px; }
 .lab-logo {
   display: block;
   width: 100%;
-  max-width: 320px;
+  max-width: none;
   height: auto;
   margin: 0 auto 1.5rem;
   image-rendering: pixelated;
