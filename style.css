@@ -822,6 +822,14 @@ footer a { color: var(--muted); }
   color: var(--muted);
 }
 
+.member-pubs {
+  margin: 4px 0 0;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  color: var(--tungsten);
+}
+
 .members + .member-group { margin-top: 40px; }
 
 .alumni-lead {
